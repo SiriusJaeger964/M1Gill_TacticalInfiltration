@@ -1,6 +1,7 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
+
 
 public class EnemyController : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class EnemyController : MonoBehaviour
     private NavMeshAgent _agent;
 
     [SerializeField] private Transform _wayPoint;
+    [SerializeField] private Light _light;
 
     private void Awake()
     {
@@ -24,8 +26,10 @@ public class EnemyController : MonoBehaviour
             StartCoroutine(GoToRandom());
         }
     }
-
-
+    private void Update()
+    {
+        
+    }
 
     public void SearchForPlayer(Vector3 LastPlayerPos)
     {
@@ -37,6 +41,7 @@ public class EnemyController : MonoBehaviour
 
     IEnumerator Searching(Vector3 LastPlayerPos)
     {
+        _light.color = Color.red;
         yield return GoTo(LastPlayerPos);
         yield return LookAround();
         if (_isStatic)
@@ -47,7 +52,7 @@ public class EnemyController : MonoBehaviour
         {
             yield return GoToRandom();
         }
-        
+
     }
 
     IEnumerator GoTo(Vector3 Pos)
@@ -60,14 +65,14 @@ public class EnemyController : MonoBehaviour
     }
     IEnumerator GoToRandom()
     {
-
+        _light.color = Color.green;
         int i = Random.Range(0, _wayPoint.childCount);
         yield return null;
 
         _agent.SetDestination(_wayPoint.transform.GetChild(i).position);
         while (_agent.pathPending || _agent.remainingDistance > _agent.stoppingDistance)
         {
-            
+
             yield return null;
         }
         StartCoroutine(SetRotation(_wayPoint.transform.GetChild(i).rotation));
@@ -81,15 +86,15 @@ public class EnemyController : MonoBehaviour
     {
         _agent.updateRotation = false;
         float t = 0f;
-        while (t < 2f)
+        while (t < 3f)
         {
-            transform.Rotate(0f, 20f * Time.deltaTime, 0f);
+            transform.Rotate(0f, 100f * Time.deltaTime, 0f);
             t += Time.deltaTime;
             yield return null;
         }
-        while (t < 6f)
+        while (t < 8f)
         {
-            transform.Rotate(0f, -20f * Time.deltaTime, 0f);
+            transform.Rotate(0f, -100f * Time.deltaTime, 0f);
             t += Time.deltaTime;
             yield return null;
         }

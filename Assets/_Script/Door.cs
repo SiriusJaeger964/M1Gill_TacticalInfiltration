@@ -3,6 +3,9 @@ using UnityEngine;
 public class Door : MonoBehaviour, IInteractable
 {
     [SerializeField] private bool isOpen;
+
+    [SerializeField] private bool _isLoked;
+
     [SerializeField] private Animator animator;
 
     private void Awake()
@@ -15,7 +18,12 @@ public class Door : MonoBehaviour, IInteractable
 
     public bool CanInteract(GameObject interactor)
     {
-        return true;
+        if (_isLoked && interactor.GetComponent<Inventory>()._haveKey)
+        {
+            return true;
+        }
+
+        return !_isLoked;
     }
 
     public void Interact(GameObject interactor)

@@ -35,7 +35,7 @@ public class GunController : MonoBehaviour
         
         if (Input.GetMouseButtonDown(0))
         {
-            Destroy(Instantiate(bulletPrefab, transform.position, transform.rotation), 5);
+            Destroy(Instantiate(bulletPrefab, transform.position + transform.forward, transform.rotation), 5);
         }
     }
 }
